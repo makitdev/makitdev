@@ -499,48 +499,30 @@
     var fallback = window.MDK_CONTRIBUTORS || [];
     var note = document.getElementById("repo-note");
 
-    if (!window.MDKGitHub) {
-      if (heroList) {
-        renderHero(heroList, []);
+    const cms = window.MDKCMS;
+    const github = window.MDKGitHub;
+    Promise.all([
+      github ? github.fetchRepos().catch(() => []) : [],
+      cms ? cms.repositories : []
+    ]).then(([repos, edits]) => {
+      const index = cms ? cms.repos(repos, edits, "hideIndex") : repos;
+      const list = cms ? cms.repos(repos, edits, "hideList") : repos;
+      if (heroList) renderHero(heroList, index);
+      if (repoList) reveal(renderRepos(repoList, list, note));
+      if (edits.length) {
+        const state = document.getElementById("hero-index-state");
+        if (state) state.textContent = "Curated";
+        if (note) note.textContent = "Curated by MakitDev · " + list.length +
+          (list.length === 1 ? " repository" : " repositories");
       }
-      if (repoList) {
-        renderRepos(repoList, [], note);
-      }
-      if (peopleList) {
-        renderPeople(peopleList, countEl, fallback);
-      }
-      return;
-    }
+    });
 
     Promise.all([
-      window.MDKGitHub.fetchRepos().catch(function () {
-        return null;
-      }),
-      window.MDKGitHub.fetchContributors().catch(function () {
-        return null;
-      })
-    ]).then(function (results) {
-      var repos = results[0];
-
-      if (heroList) {
-        renderHero(heroList, repos || []);
-      }
-
-      if (repoList) {
-        if (repos) {
-          reveal(renderRepos(repoList, repos, note));
-        } else {
-          renderRepos(repoList, [], note);
-        }
-      }
-
-      if (peopleList) {
-        if (results[1] && results[1].length) {
-          renderPeople(peopleList, countEl, results[1]);
-        } else if (fallback.length) {
-          renderPeople(peopleList, countEl, fallback);
-        }
-      }
+      github ? github.fetchContributors().catch(() => []) : [],
+      cms ? cms.contributors : []
+    ]).then(([live, edits]) => {
+      const people = live.length ? live : fallback;
+      renderPeople(peopleList, countEl, cms ? cms.people(people, edits, "hideHome") : people);
     });
   }
 

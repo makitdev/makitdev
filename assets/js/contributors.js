@@ -1,11 +1,4 @@
-/* ==========================================================================
-   makitdev — contributors page controller
-   Renders window.MDK_CONTRIBUTORS immediately (so the page is complete
-   offline and with GitHub blocked), then refreshes from the live API when it
-   answers. No stale hardcoded copy lives here: the roster in
-   assets/data/contributors.js is the single source of truth.
-   ========================================================================== */
-
+// Merge the local roster, GitHub activity and published profile edits.
 (function () {
   "use strict";
 
@@ -72,39 +65,18 @@
   }
 
   var staticRoster = window.MDK_CONTRIBUTORS || [];
-  render(staticRoster);
-
-  if (note) {
-    note.textContent = staticRoster.length
-      ? "Roster maintained in the repository and refreshed from GitHub."
-      : "";
-  }
-
-  if (!window.MDKGitHub) {
-    return;
-  }
-
-  window.MDKGitHub.fetchContributors().then(
-    function (people) {
-      if (!people || !people.length) {
-        return;
-      }
-      render(merge(staticRoster, people));
-      if (note) {
-        var commits = people.reduce(function (total, person) {
-          return total + (person.contributions || 0);
-        }, 0);
-        note.textContent =
-          "Live data from api.github.com · " +
-          people.length +
-          (people.length === 1 ? " contributor" : " contributors") +
-          (commits
-            ? " · " + commits + (commits === 1 ? " commit" : " commits")
-            : "");
-      }
-    },
-    function () {
-      // Offline or rate-limited: the static roster already on screen stands.
+  const cms = window.MDKCMS;
+  Promise.all([
+    window.MDKGitHub ? window.MDKGitHub.fetchContributors().catch(() => []) : [],
+    cms ? cms.contributors : []
+  ]).then(([live, edits]) => {
+    const base = merge(staticRoster, live);
+    const people = cms ? cms.people(base, edits, "hideRoster") : base;
+    render(people);
+    if (note) {
+      const commits = people.reduce((sum, person) => sum + (person.contributions || 0), 0);
+      note.textContent = people.length + (people.length === 1 ? " contributor" : " contributors") +
+        (commits ? " · " + commits + (commits === 1 ? " commit" : " commits") : "");
     }
-  );
+  });
 })();

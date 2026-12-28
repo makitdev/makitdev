@@ -1,5 +1,23 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    {
+      "source": "/api/repositories",
+      "destination": "https://cms.heyshree.site/api/v1/public/makitdev-repositories"
+    },
+    {
+      "source": "/api/contributors",
+      "destination": "https://cms.heyshree.site/api/v1/public/makitdev-contributors"
+    },
+    {
+      "source": "/api/sections",
+      "destination": "https://cms.heyshree.site/api/v1/public/makitdev-sections"
+    },
+    {
+      "source": "/api/themes",
+      "destination": "https://cms.heyshree.site/api/v1/public/makitdev-themes"
+    }
+  ],
   "redirects": [
     {
       "source": "/contributors",
