@@ -87,10 +87,10 @@
     if (isNaN(date.getTime())) {
       return "";
     }
-    return date.toLocaleDateString(undefined, {
+    return date.toLocaleString(undefined, {
       year: "numeric",
       month: "short",
-      day: "numeric"
+      day: "numeric", hour: "numeric", minute: "2-digit", timeZoneName: "short"
     });
   }
 
@@ -187,12 +187,11 @@
     });
 
     if (count) {
-      count.textContent =
-        repos.length +
-        (repos.length === 1 ? " public repository" : " public repositories");
+      const featured = Math.min(repos.length, 4);
+      count.textContent = featured + (featured === 1 ? " featured project" : " featured projects");
     }
     if (state) {
-      state.textContent = "Live";
+      state.textContent = "GitHub";
     }
   }
 
@@ -306,12 +305,12 @@
     });
 
     if (note) {
-      var stamp = formatDate(repos[0].updatedAt);
+      var stamp = formatDate(window.MDKGitHub?.syncedAt);
       note.textContent =
-        "Live data from api.github.com · " +
+        "GitHub · " +
         repos.length +
         (repos.length === 1 ? " public repository" : " public repositories") +
-        (stamp ? " · last updated " + stamp : "");
+        (stamp ? " · last synced " + stamp : "");
     }
 
     return cards;
@@ -505,15 +504,16 @@
       github ? github.fetchRepos().catch(() => []) : [],
       cms ? cms.repositories : []
     ]).then(([repos, edits]) => {
-      const index = cms ? cms.repos(repos, edits, "hideIndex") : repos;
+      // Highlight tools in the compact index. Keep the full organization list below.
+      const projects = repos.filter(repo => !["makitdev", ".github"].includes(repo.name.toLowerCase()));
+      const index = cms ? cms.repos(projects, edits, "hideIndex") : projects;
       const list = cms ? cms.repos(repos, edits, "hideList") : repos;
       if (heroList) renderHero(heroList, index);
       if (repoList) reveal(renderRepos(repoList, list, note));
       if (edits.length) {
         const state = document.getElementById("hero-index-state");
         if (state) state.textContent = "Curated";
-        if (note) note.textContent = "Curated by MakitDev · " + list.length +
-          (list.length === 1 ? " repository" : " repositories");
+        if (note) note.textContent = "Curated by MakitDev · " + note.textContent;
       }
     });
 

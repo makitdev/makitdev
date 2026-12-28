@@ -1,0 +1,87 @@
+{
+  "repos": [
+    {
+      "name": "recallix",
+      "fullName": "makitdev/recallix",
+      "url": "https://github.com/makitdev/recallix",
+      "description": "Obsidian plugin that opens .sri files with text, code, images and HTML, and mirrors them into Markdown notes as your second memory. Early prototype.",
+      "language": "JavaScript",
+      "license": "MIT",
+      "stars": 0,
+      "forks": 0,
+      "updatedAt": "2026-12-23T12:36:36Z"
+    },
+    {
+      "name": "makitdev",
+      "fullName": "makitdev/makitdev",
+      "url": "https://github.com/makitdev/makitdev",
+      "description": "makitdev",
+      "language": "HTML",
+      "license": "MIT",
+      "stars": 0,
+      "forks": 1,
+      "updatedAt": "2026-11-21T21:55:21Z"
+    },
+    {
+      "name": ".github",
+      "fullName": "makitdev/.github",
+      "url": "https://github.com/makitdev/.github",
+      "description": "",
+      "language": "",
+      "license": "",
+      "stars": 0,
+      "forks": 0,
+      "updatedAt": "2026-11-21T20:38:08Z"
+    },
+    {
+      "name": "DevTab",
+      "fullName": "makitdev/DevTab",
+      "url": "https://github.com/makitdev/DevTab",
+      "description": "A terminal-style new tab for developers and security learners. Manifest V3, vanilla JS, 100% local.",
+      "language": "JavaScript",
+      "license": "Apache-2.0",
+      "stars": 1,
+      "forks": 3,
+      "updatedAt": "2026-11-18T19:20:54Z"
+    },
+    {
+      "name": "chatvault-ai",
+      "fullName": "makitdev/chatvault-ai",
+      "url": "https://github.com/makitdev/chatvault-ai",
+      "description": "A ChatGPT conversation vault — imports public chatgpt.com/share URLs, stores conversations in SQLite (source of truth), exports them as PDF/DOCX, and builds a local semantic search index via Ollama embeddings + ChromaDB.",
+      "language": "Python",
+      "license": "GPL-3.0",
+      "stars": 0,
+      "forks": 1,
+      "updatedAt": "2026-11-02T09:36:26Z"
+    },
+    {
+      "name": "steam-portfolio",
+      "fullName": "makitdev/steam-portfolio",
+      "url": "https://github.com/makitdev/steam-portfolio",
+      "description": "🎮 A Steam-inspired developer portfolio template for developers, programmers, and creators.",
+      "language": "TypeScript",
+      "license": "MIT",
+      "stars": 0,
+      "forks": 1,
+      "updatedAt": "2026-10-03T20:53:49Z"
+    }
+  ],
+  "contributors": [
+    {
+      "login": "heyshreee",
+      "name": "heyshreee",
+      "avatar": "https://avatars.githubusercontent.com/u/206909485?v=4",
+      "url": "https://github.com/heyshreee",
+      "contributions": 38
+    },
+    {
+      "login": "SriRamFevenz",
+      "name": "SriRamFevenz",
+      "avatar": "https://avatars.githubusercontent.com/u/142327897?v=4",
+      "url": "https://github.com/SriRamFevenz",
+      "contributions": 16
+    }
+  ],
+  "syncedAt": "2026-12-28T08:56:52.192Z"
+}
