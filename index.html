@@ -183,7 +183,7 @@
     <symbol id="i-users" viewBox="0 0 256 256"><path d="M244.8,150.4a8,8,0,0,1-11.2-1.6A51.6,51.6,0,0,0,192,128a8,8,0,0,1-7.37-4.89,8,8,0,0,1,0-6.22A8,8,0,0,1,192,112a24,24,0,1,0-23.24-30,8,8,0,1,1-15.5-4A40,40,0,1,1,219,117.51a67.94,67.94,0,0,1,27.43,21.68A8,8,0,0,1,244.8,150.4ZM190.92,212a8,8,0,1,1-13.84,8,57,57,0,0,0-98.16,0,8,8,0,1,1-13.84-8,72.06,72.06,0,0,1,33.74-29.92,48,48,0,1,1,58.36,0A72.06,72.06,0,0,1,190.92,212ZM128,176a32,32,0,1,0-32-32A32,32,0,0,0,128,176ZM72,120a8,8,0,0,0-8-8A24,24,0,1,1,87.24,82a8,8,0,1,0,15.5-4A40,40,0,1,0,37,117.51,67.94,67.94,0,0,0,9.6,139.19a8,8,0,1,0,12.8,9.61A51.6,51.6,0,0,1,64,128,8,8,0,0,0,72,120Z"/></symbol>
   </svg>
 
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip-link" href="#main" data-home="skip" data-home-link="skipUrl">Skip to content</a>
 
   <header class="site-header">
     <div class="nav">
@@ -194,23 +194,23 @@
           <rect x="4" y="36" width="24" height="24" rx="6" fill="currentColor"/>
           <rect class="brand-mark-accent" x="36" y="36" width="24" height="24" rx="6" fill="currentColor"/>
         </svg>
-        <span class="brand-word">makitdev</span>
+        <span class="brand-word" data-home="brand">makitdev</span>
       </a>
       <nav aria-label="Primary">
         <ul class="nav-links">
-          <li><a href="#about">About</a></li>
-          <li><a href="#work">Work</a></li>
-          <li><a href="#repositories">Repositories</a></li>
-          <li><a href="#faq">FAQ</a></li>
-          <li><a href="contributors.html">Contributors</a></li>
+          <li><a href="#about" data-home="navAbout" data-home-link="navAboutUrl">About</a></li>
+          <li><a href="#work" data-home="navWork" data-home-link="navWorkUrl">Work</a></li>
+          <li><a href="#repositories" data-home="navRepositories" data-home-link="navRepositoriesUrl">Repositories</a></li>
+          <li><a href="#faq" data-home="navFAQ" data-home-link="navFAQUrl">FAQ</a></li>
+          <li><a href="contributors.html" data-home="navContributors" data-home-link="navContributorsUrl">Contributors</a></li>
         </ul>
       </nav>
-      <a class="nav-github" href="https://github.com/makitdev" target="_blank" rel="noopener noreferrer">
+      <a class="nav-github" href="https://github.com/makitdev" target="_blank" rel="noopener noreferrer" data-home="navGitHub" data-home-link="navGitHubUrl">
         <svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg>
         GitHub
       </a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-drawer">
-        <span class="nav-toggle-label">Menu</span>
+        <span class="nav-toggle-label" data-home="menuLabel">Menu</span>
         <span class="nav-toggle-bars" aria-hidden="true"><span></span><span></span></span>
       </button>
     </div>
@@ -221,13 +221,13 @@
   <div class="nav-drawer" id="nav-drawer" role="dialog" aria-modal="true" aria-label="Menu">
     <nav aria-label="Mobile">
       <ul class="nav-drawer-list">
-        <li style="--i:0"><a href="#about"><span>About</span><span class="nav-drawer-index">01</span></a></li>
-        <li style="--i:1"><a href="#work"><span>Work</span><span class="nav-drawer-index">02</span></a></li>
-        <li style="--i:2"><a href="#repositories"><span>Repositories</span><span class="nav-drawer-index">03</span></a></li>
-        <li style="--i:3"><a href="#faq"><span>FAQ</span><span class="nav-drawer-index">04</span></a></li>
-        <li style="--i:4"><a href="contributors.html"><span>Contributors</span><span class="nav-drawer-index">05</span></a></li>
+        <li style="--i:0"><a data-home-link="navAboutUrl" href="#about"><span data-home="navAbout">About</span><span class="nav-drawer-index">01</span></a></li>
+        <li style="--i:1"><a data-home-link="navWorkUrl" href="#work"><span data-home="navWork">Work</span><span class="nav-drawer-index">02</span></a></li>
+        <li style="--i:2"><a data-home-link="navRepositoriesUrl" href="#repositories"><span data-home="navRepositories">Repositories</span><span class="nav-drawer-index">03</span></a></li>
+        <li style="--i:3"><a data-home-link="navFAQUrl" href="#faq"><span data-home="navFAQ">FAQ</span><span class="nav-drawer-index">04</span></a></li>
+        <li style="--i:4"><a data-home-link="navContributorsUrl" href="contributors.html"><span data-home="navContributors">Contributors</span><span class="nav-drawer-index">05</span></a></li>
       </ul>
-      <a class="btn nav-drawer-cta" href="https://github.com/makitdev" target="_blank" rel="noopener noreferrer">
+      <a class="btn nav-drawer-cta" href="https://github.com/makitdev" target="_blank" rel="noopener noreferrer" data-home="drawerButton" data-home-link="drawerButtonUrl">
         Explore the GitHub org
         <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>
       </a>
@@ -240,21 +240,21 @@
     <section class="hero" id="home" aria-labelledby="hero-title">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <p class="hero-badge">
+          <p class="hero-badge" data-home="badge">
             <span class="status-dot" aria-hidden="true"></span>
             Open source · Public by default
           </p>
-          <h1 class="heading-1 hero-title" id="hero-title">Tools for developers.</h1>
-          <p class="body-2 hero-subhead">
+          <h1 class="heading-1 hero-title" id="hero-title" data-home="heroTitle">Tools for developers.</h1>
+          <p class="body-2 hero-subhead" data-home="heroIntro">
             Explore MakitDev’s open-source projects. Set up a new tab, search saved conversations, or build a portfolio from a working template.
           </p>
           <div class="hero-actions">
-            <a class="btn" href="https://github.com/makitdev" target="_blank" rel="noopener noreferrer">
+            <a class="btn" href="https://github.com/makitdev" target="_blank" rel="noopener noreferrer" data-home="heroButton" data-home-link="heroButtonUrl">
               Explore the GitHub org
               <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>
             </a>
           </div>
-          <p class="caption-1 hero-proof">
+          <p class="caption-1 hero-proof" data-home="heroProof">
             <span class="status-dot" aria-hidden="true"></span>
             Public source. Public issues. No account needed to read.
           </p>
@@ -263,7 +263,7 @@
         <div class="hero-visual">
           <div class="hero-index">
             <div class="hero-index-head">
-              <p class="caption-3 hero-index-title" id="hero-index-title">Public index</p>
+              <p class="caption-3 hero-index-title" id="hero-index-title" data-home="indexTitle">Public index</p>
               <p class="caption-4 hero-index-live">
                 <span class="status-dot" aria-hidden="true"></span>
                 <span id="hero-index-state">GitHub</span>
@@ -285,7 +285,7 @@
             </noscript>
             <div class="hero-index-foot">
               <span class="caption-5" id="hero-repo-count">Public repositories</span>
-              <a class="hero-index-link" href="https://github.com/makitdev" target="_blank" rel="noopener noreferrer">
+              <a class="hero-index-link" href="https://github.com/makitdev" target="_blank" rel="noopener noreferrer" data-home="indexLink" data-home-link="indexLinkUrl">
                 Open
                 <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>
               </a>
@@ -299,33 +299,33 @@
     <section class="section" id="about" aria-labelledby="about-title">
       <div class="container split">
         <div class="split-aside">
-          <p class="eyebrow reveal">01 / About</p>
-          <h2 class="heading-2 reveal" id="about-title" style="--reveal-delay:80ms">What we build.</h2>
+          <p class="eyebrow reveal" data-home="aboutLabel">01 / About</p>
+          <h2 class="heading-2 reveal" id="about-title" style="--reveal-delay:80ms" data-home="aboutTitle">What we build.</h2>
         </div>
         <div class="split-body">
-          <p class="body-1 reveal" style="--reveal-delay:120ms">
+          <p class="body-1 reveal" style="--reveal-delay:120ms" data-home="aboutIntro">
             We build browser extensions, local search tools, and templates that developers can adapt to their own workflows.
           </p>
-          <p class="body-3 reveal" style="--reveal-delay:180ms">
+          <p class="body-3 reveal" style="--reveal-delay:180ms" data-home="aboutBody">
             Each project has a public repository. Start with the README for setup instructions, check open issues for known problems, and read the license before reusing the code.
           </p>
           <dl class="fact-list reveal" style="--reveal-delay:240ms">
             <div class="fact">
-              <dt class="fact-label caption-4">Focus</dt>
-              <dd class="fact-value body-5">Browser extensions, knowledge tools, and portfolio templates.</dd>
+              <dt class="fact-label caption-4" data-home="factLabel0">Focus</dt>
+              <dd class="fact-value body-5" data-home="factText0">Browser extensions, knowledge tools, and portfolio templates.</dd>
             </div>
             <div class="fact">
-              <dt class="fact-label caption-4">Source</dt>
-              <dd class="fact-value body-5">Public repositories, public issues, public discussions.</dd>
+              <dt class="fact-label caption-4" data-home="factLabel1">Source</dt>
+              <dd class="fact-value body-5" data-home="factText1">Public repositories, public issues, public discussions.</dd>
             </div>
             <div class="fact">
-              <dt class="fact-label caption-4">License</dt>
-              <dd class="fact-value body-5">Each repository carries its own license.</dd>
+              <dt class="fact-label caption-4" data-home="factLabel2">License</dt>
+              <dd class="fact-value body-5" data-home="factText2">Each repository carries its own license.</dd>
             </div>
           </dl>
           <blockquote class="pull-quote reveal" style="--reveal-delay:300ms">
             <svg class="icon" aria-hidden="true"><use href="#i-quotes"></use></svg>
-            <p class="heading-5">
+            <p class="heading-5" data-home="quote">
               Build software that solves a problem, keep it open, and make it
               useful to others.
             </p>
@@ -338,9 +338,9 @@
     <section class="section" id="work" aria-labelledby="work-title">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow reveal">02 / Featured projects</p>
-          <h2 class="heading-2 reveal" id="work-title" style="--reveal-delay:80ms">Choose a project.</h2>
-          <p class="body-3 reveal" style="--reveal-delay:140ms">
+          <p class="eyebrow reveal" data-home="workLabel">02 / Featured projects</p>
+          <h2 class="heading-2 reveal" id="work-title" style="--reveal-delay:80ms" data-home="workTitle">Choose a project.</h2>
+          <p class="body-3 reveal" style="--reveal-delay:140ms" data-home="workIntro">
             Open a repository to see the source, installation instructions, and recent changes.
           </p>
         </div>
@@ -400,7 +400,7 @@
         </div>
 
         <div class="section-footer reveal">
-          <a class="text-link" href="#repositories">
+          <a class="text-link" href="#repositories" data-home="workLink" data-home-link="workLinkUrl">
             Browse all repositories
             <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
           </a>
@@ -411,12 +411,12 @@
     <!-- Tagline reveal -->
     <section class="tagline-section" aria-labelledby="tagline-title">
       <div class="container">
-        <h2 class="sr-only" id="tagline-title">The short version</h2>
+        <h2 class="sr-only" id="tagline-title" data-home="taglineHeading">The short version</h2>
         <p class="tagline" data-tagline>
-          <span class="sr-only">Small tools. Real problems. Open for anyone to inspect, use, and improve.</span>
-          <span aria-hidden="true" data-tagline-words>Small tools. Real problems. Open for anyone to inspect, use, and improve.</span>
+          <span class="sr-only" data-home="tagline">Small tools. Real problems. Open for anyone to inspect, use, and improve.</span>
+          <span aria-hidden="true" data-tagline-words data-home="tagline">Small tools. Real problems. Open for anyone to inspect, use, and improve.</span>
         </p>
-        <p class="tagline-note caption-2">That is the whole brief.</p>
+        <p class="tagline-note caption-2" data-home="taglineNote">That is the whole brief.</p>
       </div>
     </section>
 
@@ -424,9 +424,9 @@
     <section class="section" id="process" aria-labelledby="process-title">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow reveal">03 / How it works</p>
-          <h2 class="heading-2 reveal" id="process-title" style="--reveal-delay:80ms">From annoyance to release.</h2>
-          <p class="body-3 reveal" style="--reveal-delay:140ms">
+          <p class="eyebrow reveal" data-home="processLabel">03 / How it works</p>
+          <h2 class="heading-2 reveal" id="process-title" style="--reveal-delay:80ms" data-home="processTitle">From annoyance to release.</h2>
+          <p class="body-3 reveal" style="--reveal-delay:140ms" data-home="processIntro">
             The process is deliberately short. The hard part is choosing the right
             problem.
           </p>
@@ -435,18 +435,18 @@
         <div class="steps">
           <article class="step reveal">
             <p class="step-num caption-3">01</p>
-            <h3 class="heading-5">Pick one problem.</h3>
-            <p class="body-3">Start with something you hit yourself. Write down the smallest version that would fix it.</p>
+            <h3 class="heading-5" data-home="stepTitle0">Pick one problem.</h3>
+            <p class="body-3" data-home="stepBody0">Start with something you hit yourself. Write down the smallest version that would fix it.</p>
           </article>
           <article class="step reveal" style="--reveal-delay:90ms">
             <p class="step-num caption-3">02</p>
-            <h3 class="heading-5">Ship the smallest useful version.</h3>
-            <p class="body-3">A working v0.1 beats a perfect plan. Cut everything that does not help the first user.</p>
+            <h3 class="heading-5" data-home="stepTitle1">Ship the smallest useful version.</h3>
+            <p class="body-3" data-home="stepBody1">A working v0.1 beats a perfect plan. Cut everything that does not help the first user.</p>
           </article>
           <article class="step reveal" style="--reveal-delay:180ms">
             <p class="step-num caption-3">03</p>
-            <h3 class="heading-5">Open it and keep improving.</h3>
-            <p class="body-3">Publish the source, the issues, and the next change. Feedback becomes the roadmap.</p>
+            <h3 class="heading-5" data-home="stepTitle2">Open it and keep improving.</h3>
+            <p class="body-3" data-home="stepBody2">Publish the source, the issues, and the next change. Feedback becomes the roadmap.</p>
           </article>
         </div>
       </div>
@@ -456,9 +456,9 @@
     <section class="section section--surface" id="repositories" aria-labelledby="repositories-title">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow reveal">04 / Repositories</p>
-          <h2 class="heading-2 reveal" id="repositories-title" style="--reveal-delay:80ms">Public repositories.</h2>
-          <p class="body-3 reveal" style="--reveal-delay:140ms">
+          <p class="eyebrow reveal" data-home="repoLabel">04 / Repositories</p>
+          <h2 class="heading-2 reveal" id="repositories-title" style="--reveal-delay:80ms" data-home="repoTitle">Public repositories.</h2>
+          <p class="body-3 reveal" style="--reveal-delay:140ms" data-home="repoIntro">
             Browse the full organization, including the website and GitHub profile. The sync time below shows when the repository details were last refreshed.
           </p>
         </div>
@@ -579,19 +579,19 @@
         </noscript>
 
         <section id="themes" aria-labelledby="themes-title" hidden>
-          <p class="eyebrow eyebrow--plain">MakitDev</p>
-          <h3 class="heading-3" id="themes-title">Themes</h3>
+          <p class="eyebrow eyebrow--plain" data-home="themesLabel">MakitDev</p>
+          <h3 class="heading-3" id="themes-title" data-home="themesTitle">Themes</h3>
           <div class="theme-grid"></div>
         </section>
 
         <div class="people">
           <div class="people-copy reveal">
-            <p class="eyebrow eyebrow--plain">
+            <p class="eyebrow eyebrow--plain" data-home="peopleLabel">
               <svg class="icon" aria-hidden="true"><use href="#i-users"></use></svg>
               People behind the commits
             </p>
-            <h3 class="heading-3">Built by real accounts.</h3>
-            <p class="body-3">
+            <h3 class="heading-3" data-home="peopleTitle">Built by real accounts.</h3>
+            <p class="body-3" data-home="peopleIntro">
               Avatars and commit counts come from GitHub. No stock photos, no
               invented names.
             </p>
@@ -604,7 +604,7 @@
               <li aria-hidden="true"><span class="skeleton skeleton--avatar"></span></li>
             </ul>
             <p class="people-count caption-2" id="people-count">&nbsp;</p>
-            <a class="text-link people-link" href="contributors.html">
+            <a class="text-link people-link" href="contributors.html" data-home="peopleLink" data-home-link="peopleLinkUrl">
               Meet the contributors
               <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>
             </a>
@@ -617,13 +617,13 @@
     <section class="section" id="faq" aria-labelledby="faq-title">
       <div class="container faq-layout">
         <div class="faq-aside">
-          <p class="eyebrow reveal">05 / Questions</p>
-          <h2 class="heading-2 reveal" id="faq-title" style="--reveal-delay:80ms">Answers before you ask.</h2>
-          <p class="body-3 reveal" style="--reveal-delay:140ms">
+          <p class="eyebrow reveal" data-home="faqLabel">05 / Questions</p>
+          <h2 class="heading-2 reveal" id="faq-title" style="--reveal-delay:80ms" data-home="faqTitle">Answers before you ask.</h2>
+          <p class="body-3 reveal" style="--reveal-delay:140ms" data-home="faqIntro">
             The short version of how makitdev works. If your question is not here,
             open a discussion on GitHub.
           </p>
-          <a class="text-link reveal" style="--reveal-delay:200ms" href="https://github.com/makitdev/makitdev/discussions" target="_blank" rel="noopener noreferrer">
+          <a class="text-link reveal" style="--reveal-delay:200ms" href="https://github.com/makitdev/makitdev/discussions" target="_blank" rel="noopener noreferrer" data-home="faqLink" data-home-link="faqLinkUrl">
             Open a discussion
             <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>
           </a>
@@ -631,103 +631,103 @@
 
         <div class="faq-list reveal" style="--reveal-delay:120ms">
           <details class="faq-item">
-            <summary class="title-2">
+            <summary class="title-2" data-home="question1">
               What is makitdev?
               <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>
             </summary>
-            <p class="faq-answer body-3">
+            <p class="faq-answer body-3" data-home="answer1">
               makitdev is an open source organization that builds small, practical
               developer and security tools. Everything is published on GitHub.
             </p>
           </details>
           <details class="faq-item">
-            <summary class="title-2">
+            <summary class="title-2" data-home="question2">
               Who is makitdev for?
               <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>
             </summary>
-            <p class="faq-answer body-3">
+            <p class="faq-answer body-3" data-home="answer2">
               Developers, security researchers, and curious builders who prefer
               tools they can read and change.
             </p>
           </details>
           <details class="faq-item">
-            <summary class="title-2">
+            <summary class="title-2" data-home="question3">
               Are the projects free to use?
               <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>
             </summary>
-            <p class="faq-answer body-3">
+            <p class="faq-answer body-3" data-home="answer3">
               Yes. The source is public. Each repository carries its own license,
               so check the license file before you reuse it.
             </p>
           </details>
           <details class="faq-item">
-            <summary class="title-2">
+            <summary class="title-2" data-home="question4">
               Can I use the code at work?
               <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>
             </summary>
-            <p class="faq-answer body-3">
+            <p class="faq-answer body-3" data-home="answer4">
               Many repositories use permissive licenses such as MIT or Apache 2.0.
               Read the license in the repository you want to use. It is the
               authority.
             </p>
           </details>
           <details class="faq-item">
-            <summary class="title-2">
+            <summary class="title-2" data-home="question5">
               How do I contribute?
               <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>
             </summary>
-            <p class="faq-answer body-3">
+            <p class="faq-answer body-3" data-home="answer5">
               Open an issue, start a discussion, or send a pull request. Read
               CONTRIBUTING.md first so the change fits the project.
             </p>
           </details>
           <details class="faq-item">
-            <summary class="title-2">
+            <summary class="title-2" data-home="question6">
               Do you accept feature requests?
               <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>
             </summary>
-            <p class="faq-answer body-3">
+            <p class="faq-answer body-3" data-home="answer6">
               Yes. Open an issue with the problem you want solved and the outcome
               you expect. Small, specific requests are easiest to act on.
             </p>
           </details>
           <details class="faq-item">
-            <summary class="title-2">
+            <summary class="title-2" data-home="question7">
               How are projects maintained?
               <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>
             </summary>
-            <p class="faq-answer body-3">
+            <p class="faq-answer body-3" data-home="answer7">
               Projects that attract use grow documentation, tests, and a clear
               release path. Experiments may stay small or be archived.
             </p>
           </details>
           <details class="faq-item">
-            <summary class="title-2">
+            <summary class="title-2" data-home="question8">
               How do I report a security issue?
               <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>
             </summary>
-            <p class="faq-answer body-3">
+            <p class="faq-answer body-3" data-home="answer8">
               Do not open a public issue for a vulnerability. Open a private
               security advisory on the affected repository, or contact the
               maintainer through their GitHub profile.
             </p>
           </details>
           <details class="faq-item">
-            <summary class="title-2">
+            <summary class="title-2" data-home="question9">
               Do I need a GitHub account?
               <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>
             </summary>
-            <p class="faq-answer body-3">
+            <p class="faq-answer body-3" data-home="answer9">
               You need a GitHub account to open issues or pull requests. Reading
               the code and using the releases does not require one.
             </p>
           </details>
           <details class="faq-item">
-            <summary class="title-2">
+            <summary class="title-2" data-home="question10">
               How often does GitHub data refresh?
               <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>
             </summary>
-            <p class="faq-answer body-3">
+            <p class="faq-answer body-3" data-home="answer10">
               MakitDev checks GitHub for updates every 30 minutes when the site is visited. During an outage or rate limit, the last complete sync stays visible.
             </p>
           </details>
@@ -739,35 +739,35 @@
     <section class="section section--surface" id="start" aria-labelledby="start-title">
       <div class="container">
         <div class="cta-panel reveal">
-          <p class="eyebrow eyebrow--plain">06 / Start here</p>
-          <h2 class="heading-2" id="start-title">Read it first. Then decide.</h2>
-          <p class="body-2">
+          <p class="eyebrow eyebrow--plain" data-home="startLabel">06 / Start here</p>
+          <h2 class="heading-2" id="start-title" data-home="startTitle">Read it first. Then decide.</h2>
+          <p class="body-2" data-home="startIntro">
             Every repository is public. Every issue is public. Every license sits
             in the repository, so you know the terms before you ship.
           </p>
           <ul class="risk-list">
             <li class="risk">
               <svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>
-              <p class="body-1">No paywall.</p>
-              <p class="caption-2">Read the source without an account.</p>
+              <p class="body-1" data-home="reason0">No paywall.</p>
+              <p class="caption-2" data-home="detail0">Read the source without an account.</p>
             </li>
             <li class="risk">
               <svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>
-              <p class="body-1">No lock in.</p>
-              <p class="caption-2">Fork it, change it, or run it yourself.</p>
+              <p class="body-1" data-home="reason1">No lock in.</p>
+              <p class="caption-2" data-home="detail1">Fork it, change it, or run it yourself.</p>
             </li>
             <li class="risk">
               <svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>
-              <p class="body-1">No black box.</p>
-              <p class="caption-2">The license and the code sit in the same place.</p>
+              <p class="body-1" data-home="reason2">No black box.</p>
+              <p class="caption-2" data-home="detail2">The license and the code sit in the same place.</p>
             </li>
           </ul>
           <div class="cta-actions">
-            <a class="btn" href="https://github.com/makitdev" target="_blank" rel="noopener noreferrer">
+            <a class="btn" href="https://github.com/makitdev" target="_blank" rel="noopener noreferrer" data-home="startLink" data-home-link="startLinkUrl">
               Explore the GitHub org
               <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>
             </a>
-            <a class="text-link" href="https://github.com/makitdev/makitdev/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">
+            <a class="text-link" href="https://github.com/makitdev/makitdev/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer" data-home="guideLink" data-home-link="guideLinkUrl">
               Read the contributing guide
               <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>
             </a>
@@ -789,42 +789,42 @@
               <rect x="4" y="36" width="24" height="24" rx="6" fill="currentColor"/>
               <rect class="brand-mark-accent" x="36" y="36" width="24" height="24" rx="6" fill="currentColor"/>
             </svg>
-            <p class="footer-word">makitdev</p>
+            <p class="footer-word" data-home="footerBrand">makitdev</p>
           </div>
-          <p class="footer-tagline body-5">Build. Share. Improve.</p>
-          <p class="footer-note caption-2">Open source software, built in public.</p>
+          <p class="footer-tagline body-5" data-home="footerTagline">Build. Share. Improve.</p>
+          <p class="footer-note caption-2" data-home="footerNote">Open source software, built in public.</p>
         </div>
 
         <div class="footer-col">
-          <p class="footer-col-title caption-3">Explore</p>
-          <a href="#about">About</a>
-          <a href="#work">What we build</a>
-          <a href="#process">How it works</a>
-          <a href="#repositories">Repositories</a>
-          <a href="#faq">FAQ</a>
+          <p class="footer-col-title caption-3" data-home="footerExplore">Explore</p>
+          <a href="#about" data-home="footerExplore1" data-home-link="footerExplore1Url">About</a>
+          <a href="#work" data-home="footerExplore2" data-home-link="footerExplore2Url">What we build</a>
+          <a href="#process" data-home="footerExplore3" data-home-link="footerExplore3Url">How it works</a>
+          <a href="#repositories" data-home="footerExplore4" data-home-link="footerExplore4Url">Repositories</a>
+          <a href="#faq" data-home="footerExplore5" data-home-link="footerExplore5Url">FAQ</a>
         </div>
 
         <div class="footer-col">
-          <p class="footer-col-title caption-3">Contribute</p>
-          <a href="contributors.html">Contributors</a>
-          <a href="https://github.com/makitdev" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a href="https://github.com/makitdev/makitdev/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">Contributing guide</a>
-          <a href="https://github.com/makitdev/makitdev/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">License</a>
+          <p class="footer-col-title caption-3" data-home="footerContribute">Contribute</p>
+          <a href="contributors.html" data-home="footerContribute1" data-home-link="footerContribute1Url">Contributors</a>
+          <a href="https://github.com/makitdev" target="_blank" rel="noopener noreferrer" data-home="footerContribute2" data-home-link="footerContribute2Url">GitHub</a>
+          <a href="https://github.com/makitdev/makitdev/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer" data-home="footerContribute3" data-home-link="footerContribute3Url">Contributing guide</a>
+          <a href="https://github.com/makitdev/makitdev/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" data-home="footerContribute4" data-home-link="footerContribute4Url">License</a>
         </div>
 
         <div class="footer-col">
-          <p class="footer-col-title caption-3">Legal</p>
-          <a href="privacy.html">Privacy</a>
-          <a href="terms.html">Terms</a>
-          <a href="https://github.com/makitdev" target="_blank" rel="noopener noreferrer">Source</a>
+          <p class="footer-col-title caption-3" data-home="footerLegal">Legal</p>
+          <a href="privacy.html" data-home="footerLegal1" data-home-link="footerLegal1Url">Privacy</a>
+          <a href="terms.html" data-home="footerLegal2" data-home-link="footerLegal2Url">Terms</a>
+          <a href="https://github.com/makitdev" target="_blank" rel="noopener noreferrer" data-home="footerLegal3" data-home-link="footerLegal3Url">Source</a>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <p class="caption-2">© <span data-year>2026</span> makitdev. Open source software.</p>
+        <p class="caption-2" data-home="copyright">© <span data-year>2026</span> makitdev. Open source software.</p>
         <div id="visitor-count" class="visitor-count caption-2" aria-live="polite">Loading...</div>
-        <p class="caption-2">Built by developers, for developers.</p>
-        <a class="footer-top-link" href="#top">
+        <p class="caption-2" data-home="footerCredit">Built by developers, for developers.</p>
+        <a class="footer-top-link" href="#top" data-home="backTop" data-home-link="backTopUrl">
           Back to top
           <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"></use></svg>
         </a>
@@ -842,7 +842,9 @@ async function trackAndCount() {
   });
   const data = await res.json();
   if (data.count !== undefined) {
-    document.getElementById("visitor-count").innerText = data.count + " Visits";
+    const counter = document.getElementById("visitor-count");
+    counter.dataset.count = data.count;
+    counter.textContent = data.count + " " + (counter.dataset.label || "Visits");
   }
 }
 trackAndCount();
@@ -851,9 +853,10 @@ trackAndCount();
 
   <script src="assets/data/contributors.js?v=4" defer></script>
   <script src="assets/js/github.js?v=6" defer></script>
-  <script src="assets/js/themes.js" defer></script>
-  <script src="assets/js/cms.js" defer></script>
+  <script src="assets/js/cms.js?v=2" defer></script>
+  <script src="assets/js/homepage.js" defer></script>
+  <script src="assets/js/themes.js?v=2" defer></script>
   <script src="assets/js/community.js?v=6" defer></script>
-  <script src="assets/js/main.js?v=4" defer></script>
+  <script src="assets/js/main.js?v=5" defer></script>
 </body>
 </html>

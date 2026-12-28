@@ -82,7 +82,7 @@
       open = next;
       toggle.setAttribute("aria-expanded", String(next));
       if (label) {
-        label.textContent = next ? "Close" : "Menu";
+        label.textContent = next ? label.dataset.close || "Close" : label.dataset.menu || "Menu";
       }
       header.classList.toggle("is-open", next);
       drawer.classList.toggle("is-open", next);
@@ -174,7 +174,7 @@
 
     each(links, function (link) {
       var id = link.getAttribute("href");
-      var section = document.querySelector(id);
+      var section = document.getElementById(id.slice(1));
       if (section) {
         map[section.id] = link;
         sections.push(section);
@@ -274,8 +274,12 @@
   function boot() {
     revealObserver();
     mobileNav();
-    scrollSpy();
-    taglineReveal();
+    if (window.MDKHomepage) {
+      window.MDKHomepage.then(function () { scrollSpy(); taglineReveal(); });
+    } else {
+      scrollSpy();
+      taglineReveal();
+    }
     currentYear();
 
     if (window.MDKCommunity) {

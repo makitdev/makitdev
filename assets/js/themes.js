@@ -9,7 +9,7 @@
     return node;
   }
 
-  function card(theme) {
+  function card(theme, copy) {
     const article = document.createElement("article");
     if (/^https:\/\//i.test(theme.imageUrl)) {
       const image = document.createElement("img");
@@ -26,7 +26,7 @@
       article.append(element("p", theme.technologies.join(" · "), "caption-5"));
     }
     const links = document.createElement("div");
-    for (const [label, url] of [["Live demo", theme.demoUrl], ["GitHub", theme.repoUrl]]) {
+    for (const [label, url] of [[copy.demoLabel || "Live demo", theme.demoUrl], [copy.codeLabel || "GitHub", theme.repoUrl]]) {
       if (!/^https:\/\//i.test(url)) continue;
       const link = element("a", label, "text-link");
       link.href = url;
@@ -42,9 +42,10 @@
       if (!response.ok) throw new Error("Theme feed unavailable");
       return response.json();
     })
-    .then(({ data }) => {
+    .then(async ({ data }) => {
+      const copy = await window.MDKHomepage || {};
       if (!Array.isArray(data)) return;
-      grid.append(...data.filter(theme => theme.published === true).map(card));
+      grid.append(...data.filter(theme => theme.published === true).map(theme => card(theme, copy)));
       section.hidden = !grid.childElementCount;
     })
     .catch(error => console.warn("Unable to load MakitDev themes", error));

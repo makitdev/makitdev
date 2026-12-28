@@ -17,7 +17,7 @@ window.MDKCMS = (() => {
 
   const contributors = feed("contributors");
   const repositories = document.getElementById("repos") ? feed("repositories") : Promise.resolve([]);
-  feed("sections").then(([copy]) => {
+  const sections = feed("sections").then(([copy]) => {
     if (!copy) return;
     const targets = {
       indexTitle: "#hero-index-title", repoLabel: "#repositories .section-head .eyebrow",
@@ -75,5 +75,5 @@ window.MDKCMS = (() => {
     }));
   }
 
-  return { contributors, repositories, repos, people };
+  return { feed, sections, contributors, repositories, repos, people };
 })();

@@ -2,6 +2,14 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
     {
+      "source": "/api/homepage",
+      "destination": "https://cms.heyshree.site/api/v1/public/makitdev-homepage"
+    },
+    {
+      "source": "/api/featured",
+      "destination": "https://cms.heyshree.site/api/v1/public/makitdev-featured"
+    },
+    {
       "source": "/api/github",
       "destination": "https://cms.heyshree.site/api/v1/public/makitdev-github"
     },
